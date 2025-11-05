@@ -1,0 +1,163 @@
+/* 🩶 Базові стилі сторінки */
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at center, #1a0006 0%, #2a0010 40%, #400015 80%, #000 100%);
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+/* 🌹 Напівпрозорий візерунок поверх фону */
+body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../img/rose.jpg") center/cover no-repeat;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 🌟 Світіння навколо книги */
+#book-container {
+  position: relative;
+  width: 800px;
+  height: 520px;
+  transition: all 0.3s ease;
+}
+
+#book-container::before {
+  content: "";
+  position: absolute;
+  inset: -100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,240,200,0.15) 0%, rgba(255,240,200,0) 80%);
+  filter: blur(60px);
+  z-index: 0;
+}
+
+/* 📖 Контейнер книги */
+#book {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+/* 🩶 Загальний стиль сторінки */
+#book .page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(0,0,0,0.3), rgba(0,0,0,0.6) 80%),
+    linear-gradient(to bottom right, rgba(30,10,15,0.95), rgba(10,5,10,0.98));
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  color: #f3f3f3;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  box-shadow:
+    inset 0 0 40px rgba(0,0,0,0.6),
+    0 0 10px rgba(0,0,0,0.4);
+}
+
+/* 🌸 Текстура сторінок */
+#book .page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../img/rose.jpg") center/cover no-repeat;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 🌑 Тіні біля корінця сторінок */
+#book .page.even::before,
+#book .page.odd::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+#book .page.even::before {
+  right: 0;
+  background: linear-gradient(to right, rgba(0,0,0,0.5), transparent);
+}
+
+#book .page.odd::before {
+  left: 0;
+  background: linear-gradient(to left, rgba(0,0,0,0.5), transparent);
+}
+
+/* 📱 АДАПТИВНІСТЬ */
+
+/* Для екранів до 1000px */
+@media (max-width: 1000px) {
+  #book-container {
+    width: 700px;
+    height: 460px;
+  }
+}
+
+/* Для планшетів до 800px */
+@media (max-width: 800px) {
+  #book-container {
+    width: 560px;
+    height: 370px;
+  }
+}
+
+/* Для екранів до 600px */
+@media (max-width: 600px) {
+  #book-container {
+    width: 440px;
+    height: 290px;
+  }
+
+  #book .page {
+    font-size: 18px;
+  }
+}
+
+/* Для телефонів до 480px */
+@media (max-width: 480px) {
+  body {
+    background: radial-gradient(circle at center, #1a0006 0%, #2a0010 55%, #400015 90%);
+  }
+
+  #book-container {
+    width: 90vw;
+    height: 60vw;
+  }
+
+  #book .page {
+    font-size: 16px;
+  }
+}
+
+/* Для дуже малих екранів (наприклад, старих телефонів) */
+@media (max-width: 360px) {
+  #book-container {
+    width: 95vw;
+    height: 65vw;
+  }
+
+  #book .page {
+    font-size: 14px;
+  }
+}
